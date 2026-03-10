@@ -1,15 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page</title>
-</head>
-<body>
+<%- include("./layout/header") %>
     <h1>Home Page with EJS</h1>
     <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam eveniet est magnam architecto non cupiditate voluptatem blanditiis, recusandae nesciunt distinctio assumenda necessitatibus, nostrum incidunt optio, harum quis nisi suscipit deleniti.
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam eveniet est magnam architecto non cupiditate
+        voluptatem blanditiis, recusandae nesciunt distinctio assumenda necessitatibus, nostrum incidunt optio, harum
+        quis nisi suscipit deleniti.
     </p>
-    
-</body>
-</html>
+    <ul>
+        <% for (let i=0; i < names.length; i++) { %>
+            <li>
+                <%= names[i] %>
+            </li>
+            <% } %>
+                <hr>
+                <% names.forEach(name=> { %>
+                    <li>
+                        <%= name %>
+                    </li>
+                    <% }) %>
+    </ul>
+
+    <div>
+        <form action="/" method="post">
+            <input type="text" name="name">
+            <button>Add</button>
+        </form>
+    </div>
+    <%- include("./layout/footer") %>
